@@ -16,7 +16,9 @@ selected.
 
 - It is used only at the moment you press a shortcut, only to move your tabs.
 - It never leaves your computer. The extension makes no network requests.
-- Nothing is saved. The extension has no storage, no settings, and no account.
+- The only thing saved is your choice of mode in the extension's options. It is
+  kept in the browser's local extension storage on your computer and is never
+  sent anywhere. There is no account.
 - The extension does not read the addresses, titles, or contents of the pages
   you visit.
 - There are no analytics, no advertising, and no third-party services.

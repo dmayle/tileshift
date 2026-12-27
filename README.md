@@ -12,15 +12,15 @@
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/manifest-v3-blue" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/permissions-none-brightgreen" alt="Permissions: none">
+  <img src="https://img.shields.io/badge/permissions-storage%20only-brightgreen" alt="Permissions: storage only">
 </p>
 
-![A tab moving from one browser window to the window on its right](docs/store/screenshot-1280x800.png)
+![TileShift's two modes: move by direction on X11 and XWayland, and pick up then move focus on native Wayland](docs/store/screenshot-1280x800.png)
 
 In a tiling setup your browser windows sit side by side, but the browser only
 knows how to drag a tab with the mouse. TileShift adds keyboard shortcuts that
-send the selected tabs to the window on the left, right, above, or below, pop
-them out into a window of their own, or duplicate them.
+send the selected tabs to a neighbouring window, pop them out into a window of
+their own, or duplicate them.
 
 ## Install
 
@@ -44,63 +44,81 @@ Manifest V3 extensions.
 | Detach selected tabs into a new window | *none, set your own* | |
 | Duplicate selected tabs | *none, set your own* | |
 
-Change any shortcut, or assign the two that have no default, at
+Change any shortcut, or assign the ones that have no default, at
 `chrome://extensions/shortcuts`. Chrome allows an extension to suggest at most
-four default shortcuts, which is why detach and duplicate come unassigned. If
-another extension already holds one of the defaults, Chrome leaves it
-unassigned and you can set it on the same page.
+four default shortcuts, which is why detach and duplicate come unassigned. If another
+extension already holds one of the defaults, Chrome leaves it unassigned and
+you can set it on the same page.
+
+## Two ways to move tabs
+
+The four move shortcuts work in one of two ways. By default TileShift chooses
+for you, depending on whether the browser knows where its windows are on
+screen. You can also fix the mode yourself in [Settings](#settings).
+
+### On Wayland: pick up, then move focus
+
+A browser running as a native Wayland application is not told where the
+compositor put its windows; it sees every window at position 0,0. This is the
+usual case on sway, Hyprland and other Wayland compositors. TileShift cannot
+tell left from right there, so it lets your window manager do it:
+
+1. Press any of the four move shortcuts; in this mode they all do the same
+   thing. TileShift picks up the selected tabs.
+2. Move focus to another browser window the way you always do, with your
+   window manager's own keys.
+3. The tabs drop into the window you land on.
+
+Your window manager chooses the window, so the direction is always right and
+the tabs stay on your workspace. If three seconds pass, or the window you land
+on is not a browser window, nothing moves. You only need one tab shortcut for
+this; the direction comes from your focus key.
+
+### On X11, XWayland, Windows and macOS: move by direction
+
+Where the browser does know its window positions, the four move shortcuts
+send the tabs straight to the nearest window in that direction and ask for it
+to be focused. If there is no window that way, nothing happens. When windows
+share an edge (tabbed or stacked layouts), repeating one shortcut walks
+through all of them.
+
+Tiling window managers often ignore focus requests from applications. If the
+tabs move but your keyboard stays in the old window, allow focus on
+activation: `focus_on_window_activation focus` in i3 and sway, or
+`misc:focus_on_activate = true` in Hyprland. That setting applies to every
+application, not only the browser.
+
+To use this mode on a Wayland desktop, start the browser with
+`--ozone-platform=x11` so it runs through XWayland.
 
 ## How it behaves
 
 - **Several tabs at once.** Every highlighted tab is included. Select more
   than one with `Ctrl`+click or `Shift`+click on the tab strip.
 - **Tabs stay selected.** Moved tabs go to the end of the target window and
-  stay selected, and that window takes focus, so you can keep pushing the same
-  tabs onward.
-- **Windows are chosen by position.** TileShift compares where your browser
-  windows are on screen and picks the nearest one in the direction you asked
-  for. If there is none, nothing happens.
-- **Stacked windows cycle.** When windows share an edge (tabbed or stacked
-  layouts), repeating one shortcut walks through all of them.
+  stay selected, so you can keep pushing the same tabs onward.
+- **Picking up works anywhere.** Set the mode to pick up and it works on
+  every platform, which is handy for carrying tabs to a window on another
+  workspace or monitor.
 - **Duplicates open beside the original**, in the same order as the tabs you
   selected.
 
-## Window manager setup
+## Settings
 
-After a move, TileShift asks for the target window to be focused, so that
-focus follows your tabs and you can keep pushing the same tabs onward. Whether
-that request is honoured is up to your window manager, and many tiling window
-managers ignore it by default: they mark the window as urgent and leave your
-focus where it was.
+Open TileShift's options from `chrome://extensions` (**Details**, then
+**Extension options**) to choose how the four move shortcuts work:
 
-If the tabs move but your keyboard stays in the old window, allow focus on
-activation:
-
-| Window manager | Setting |
+| Mode | What the move shortcuts do |
 |---|---|
-| Hyprland | `misc:focus_on_activate = true` |
-| sway / i3 | `focus_on_window_activation focus` |
-
-**What this setting changes.** It is separate from focus-follows-mouse, which
-reacts to your cursor. This one decides what happens when an application asks
-for focus. Turned on, it applies to every application, not only the browser: a
-link opened from another program, a clicked notification, or an app raising
-its existing window will take focus and can switch your workspace. That is the
-trade-off for having focus follow your tabs.
-
-**Without it** TileShift still works, but each press acts on the window your
-keyboard is in. Repeating a shortcut then sends that window's next tab instead
-of pushing the same tab onward.
-
-**Other workspaces.** TileShift picks from all of the browser's windows,
-because the browser does not tell extensions which workspace a window is on.
-A move can therefore land in a window on another workspace when that is the
-nearest one in the direction you asked for.
+| **Automatic** (default) | Move by direction when the browser knows its window positions; pick up when it does not |
+| **Move by direction** | Always send tabs to the nearest window in that direction |
+| **Pick up, then move focus** | Always pick tabs up; any of the four shortcuts does it |
 
 ## Privacy
 
-TileShift requests no permissions, collects nothing, and makes no network
-requests. It never reads the addresses, titles, or contents of your tabs. The
+TileShift collects nothing and makes no network requests. Its only permission
+is `storage`, used to remember the mode you choose in Settings, on your own
+computer. It never reads the addresses, titles, or contents of your tabs. The
 full policy is in [PRIVACY.md](PRIVACY.md).
 
 ## Building from source

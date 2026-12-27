@@ -3,37 +3,56 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{width:1280px;height:800px;overflow:hidden;font-family:"Inter","DejaVu Sans","Helvetica Neue",Arial,sans-serif;
  background:linear-gradient(135deg,#10203a 0%,#1b3a63 100%);color:#fff;position:relative}
-h1{position:absolute;top:36px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;letter-spacing:-.5px}
-p.sub{position:absolute;top:100px;left:0;right:0;text-align:center;font-size:23px;color:#b9cce6}
-.win{position:absolute;top:190px;width:560px;height:400px;background:#fff;border-radius:10px;overflow:hidden;
- box-shadow:0 18px 50px rgba(0,0,0,.45)}
-.win.l{left:60px}.win.r{left:660px;outline:3px solid #5aa9ff}
-.bar{height:46px;background:#dfe3ea;display:flex;align-items:flex-end;padding:0 10px;gap:4px}
-.tab{height:34px;width:128px;border-radius:9px 9px 0 0;background:#c9cfd9;color:#3b4453;font-size:14px;
- display:flex;align-items:center;padding:0 12px;gap:8px;white-space:nowrap}
-.tab i{width:12px;height:12px;border-radius:50%;background:#8c97a8;flex:none}
-.tab.on{background:#fff;color:#111}
-.tab.mv{background:#1a73e8;color:#fff}.tab.mv i{background:#fff}
+h1{position:absolute;top:44px;left:0;right:0;text-align:center;font-size:42px;font-weight:700;letter-spacing:-.5px}
+p.sub{position:absolute;top:106px;left:0;right:0;text-align:center;font-size:21px;color:#b9cce6}
+.card{position:absolute;top:162px;width:590px;height:596px;border-radius:16px;background:rgba(255,255,255,.07);
+ border:1px solid rgba(255,255,255,.12);padding:26px 28px}
+.card.a{left:40px}.card.b{left:650px}
+h2{font-size:27px;font-weight:700;margin-bottom:10px}
+.chip{display:inline-block;font-size:15px;font-weight:600;color:#10203a;background:#8ab4f8;border-radius:20px;padding:4px 13px}
+.stage{position:relative;height:236px;margin-top:30px}
+.win{position:absolute;top:44px;width:252px;height:186px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.win.l{left:0}.win.r{left:280px}.win.focus{outline:3px solid #5aa9ff}
+.bar{height:32px;background:#dfe3ea;display:flex;align-items:flex-end;padding:0 7px;gap:3px}
+.tab{height:24px;width:70px;border-radius:7px 7px 0 0;background:#c9cfd9;color:#3b4453;font-size:11px;display:flex;align-items:center;padding:0 8px;white-space:nowrap}
+.tab.on{background:#fff;color:#111}.tab.mv{background:#1a73e8;color:#fff}
 .tab.ghost{background:transparent;border:2px dashed #8c97a8;border-bottom:none;color:#8c97a8}
-.tab.ghost i{background:transparent;border:2px dashed #8c97a8}
-.url{height:38px;background:#fff;border-bottom:1px solid #e3e6eb;display:flex;align-items:center;padding:0 14px}
-.url span{height:24px;flex:1;border-radius:12px;background:#eef1f5}
-.page{padding:26px}.page b{display:block;height:14px;border-radius:7px;background:#e6e9ee;margin-bottom:16px}
-svg{position:absolute;left:0;top:0}
-.keys{position:absolute;top:640px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;font-size:22px;color:#b9cce6}
-kbd{font:600 24px "DejaVu Sans Mono",monospace;color:#10203a;background:#fff;border-radius:9px;padding:10px 18px;
- box-shadow:0 4px 0 #9fb3cf}
-.foot{position:absolute;top:722px;left:0;right:0;text-align:center;font-size:19px;color:#8fa6c6}
-.foot kbd{font-size:16px;padding:4px 9px;box-shadow:0 2px 0 #9fb3cf;border-radius:6px}
+.tab.fly{position:absolute;left:150px;top:0;border-radius:7px;box-shadow:0 8px 18px rgba(0,0,0,.45);z-index:2}
+.page{padding:16px}.page b{display:block;height:9px;border-radius:5px;background:#e6e9ee;margin-bottom:11px}
+svg{position:absolute;left:0;top:0;z-index:3}
+.row{display:flex;align-items:center;gap:8px;font-size:17px;color:#d5e1f3;margin-top:20px;white-space:nowrap}
+.row .n{flex:none;width:28px;height:28px;border-radius:50%;background:#ffd34d;color:#10203a;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;margin-right:3px}
+kbd{font:600 18px "DejaVu Sans Mono",monospace;color:#10203a;background:#fff;border-radius:7px;padding:6px 11px;box-shadow:0 3px 0 #9fb3cf}
+.note{margin-top:24px;font-size:16.5px;line-height:1.5;color:#9fb6d6}
+.note kbd{font-size:13px;padding:2px 7px;box-shadow:0 2px 0 #9fb3cf;border-radius:5px}
 </style></head><body>
 <h1>Move tabs between windows from the keyboard</h1>
-<p class="sub">Built for tiling window managers like sway, Hyprland and i3</p>
-<div class="win l"><div class="bar"><div class="tab"><i></i>Docs</div><div class="tab on"><i></i>Mail</div><div class="tab ghost"><i></i>Issues</div></div>
- <div class="url"><span></span></div><div class="page"><b style="width:70%"></b><b></b><b style="width:85%"></b><b style="width:50%"></b><b style="width:78%"></b><b style="width:62%"></b></div></div>
-<div class="win r"><div class="bar"><div class="tab"><i></i>News</div><div class="tab"><i></i>Calendar</div><div class="tab mv"><i></i>Issues</div></div>
- <div class="url"><span></span></div><div class="page"><b style="width:55%"></b><b style="width:90%"></b><b></b><b style="width:66%"></b><b style="width:80%"></b><b style="width:45%"></b></div></div>
-<svg width="1280" height="800"><defs><marker id="a" markerWidth="5" markerHeight="5" refX="7" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd34d"/></marker></defs>
- <path d="M 400 192 C 520 152, 820 152, 984 186" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round" marker-end="url(#a)"/></svg>
-<div class="keys"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd><span style="margin-left:10px">sends the selected tabs to the window on the right</span></div>
-<div class="foot"><kbd>H</kbd> left &nbsp;·&nbsp; <kbd>J</kbd> down &nbsp;·&nbsp; <kbd>K</kbd> up &nbsp;·&nbsp; <kbd>L</kbd> right &nbsp;·&nbsp; plus shortcuts to detach or duplicate tabs</div>
+<p class="sub">Two modes, chosen automatically. For tiling window managers like sway, Hyprland and i3.</p>
+
+<div class="card a">
+ <h2>Move by direction</h2><span class="chip">X11 · XWayland</span>
+ <div class="stage">
+  <div class="win l"><div class="bar"><div class="tab">Docs</div><div class="tab on">Mail</div><div class="tab ghost">Issues</div></div><div class="page"><b style="width:70%"></b><b></b><b style="width:85%"></b><b style="width:50%"></b><b style="width:78%"></b></div></div>
+  <div class="win r focus"><div class="bar"><div class="tab">News</div><div class="tab">Cal</div><div class="tab mv">Issues</div></div><div class="page"><b style="width:55%"></b><b style="width:90%"></b><b></b><b style="width:66%"></b><b style="width:80%"></b></div></div>
+  <svg width="534" height="236"><defs><marker id="a" markerWidth="5" markerHeight="5" refX="7" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd34d"/></marker></defs>
+   <path d="M 190 48 C 250 8, 400 8, 462 44" fill="none" stroke="#ffd34d" stroke-width="4" stroke-linecap="round" marker-end="url(#a)"/></svg>
+ </div>
+ <div class="row"><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd><span style="margin-left:6px">sends the tabs to the right</span></div>
+ <p class="note">The browser knows where its windows are, so one shortcut does it all:
+  <kbd>H</kbd> left, <kbd>J</kbd> down, <kbd>K</kbd> up, <kbd>L</kbd> right. Focus goes with the tabs.</p>
+</div>
+
+<div class="card b">
+ <h2>Pick up, then move focus</h2><span class="chip">Native Wayland</span>
+ <div class="stage">
+  <div class="tab mv fly">Issues</div>
+  <div class="win l"><div class="bar"><div class="tab">Docs</div><div class="tab on">Mail</div><div class="tab ghost">Issues</div></div><div class="page"><b style="width:70%"></b><b></b><b style="width:85%"></b><b style="width:50%"></b><b style="width:78%"></b></div></div>
+  <div class="win r focus"><div class="bar"><div class="tab">News</div><div class="tab">Cal</div><div class="tab ghost" style="border-color:#1a73e8;color:#1a73e8">Issues</div></div><div class="page"><b style="width:55%"></b><b style="width:90%"></b><b></b><b style="width:66%"></b><b style="width:80%"></b></div></div>
+  <svg width="534" height="236"><path d="M 226 12 C 300 6, 400 10, 462 44" fill="none" stroke="#ffd34d" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9" marker-end="url(#a)"/></svg>
+ </div>
+ <div class="row"><span class="n">1</span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd><span style="margin-left:6px">picks up the selected tabs</span></div>
+ <div class="row"><span class="n">2</span><kbd>Super</kbd>+<kbd>L</kbd><span style="margin-left:6px">your window manager moves focus</span></div>
+ <p class="note">On Wayland the browser cannot see window positions, so your window manager picks
+  the direction. The tabs drop into the window you land on.</p>
+</div>
 </body></html>
