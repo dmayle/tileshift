@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TileShift options</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 0; padding: 16px 20px 20px; min-width: 420px; }
+    h1 { font-size: 15px; margin: 0 0 4px; }
+    p.lead { margin: 0 0 14px; opacity: .75; }
+    label { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; cursor: pointer; }
+    label + label { border-top: 1px solid rgba(128, 128, 128, .25); }
+    input { margin: 4px 0 0; flex: none; }
+    .name { font-weight: 600; display: block; }
+    .hint { opacity: .75; display: block; }
+    #saved { height: 1.5em; margin-top: 8px; color: #1a73e8; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>How the move shortcuts work</h1>
+  <p class="lead">Applies to the four move shortcuts (left, down, up, right).</p>
+
+  <label>
+    <input type="radio" name="mode" value="auto">
+    <span>
+      <span class="name">Automatic</span>
+      <span class="hint">Move by direction when the browser knows where its windows are.
+        Pick up when it does not, as on native Wayland.</span>
+    </span>
+  </label>
+  <label>
+    <input type="radio" name="mode" value="direction">
+    <span>
+      <span class="name">Move by direction</span>
+      <span class="hint">Send the selected tabs straight to the nearest window in that
+        direction. Needs a browser that knows its window positions (X11, XWayland,
+        Windows, macOS).</span>
+    </span>
+  </label>
+  <label>
+    <input type="radio" name="mode" value="pickup">
+    <span>
+      <span class="name">Pick up, then move focus</span>
+      <span class="hint">Any of the four shortcuts picks up the selected tabs. Move focus
+        to another browser window within three seconds and they drop into it.</span>
+    </span>
+  </label>
+
+  <div id="saved" role="status"></div>
+  <script type="module" src="options.ts"></script>
+</body>
+</html>
