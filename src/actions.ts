@@ -1,13 +1,30 @@
 import { Direction, getNextWindowId } from "./helpers";
 
 /**
+ * Gets the window a command should act on, with its tabs. Chrome tells us
+ * which window the shortcut was pressed in, and we prefer that: the browser's
+ * own idea of the "last focused" window can be stale when the window manager
+ * declines a focus request we made after an earlier move (as Wayland
+ * compositors may). We only fall back to the last focused window when Chrome
+ * gives us no window.
+ * @param {number} [windowId] - The window the command was triggered in
+ */
+function getSourceWindow(windowId?: number): Promise<chrome.windows.Window> {
+  if (windowId === undefined) {
+    return chrome.windows.getLastFocused({ "populate": true });
+  }
+  return chrome.windows.get(windowId, { "populate": true });
+}
+
+/**
  * Get all of the selected tabs from the currently focused window, and attach
  * them to the next window over in the direction specified. If no window is
  * found in the specified direction, then no change is made.
  * @param {Direction} direction - The direction to look for the next window
+ * @param {number} [windowId] - The window the command was triggered in
  */
-export function attach(direction: Direction) {
-  Promise.all([chrome.windows.getLastFocused({ "populate": true }), chrome.windows.getAll({})]
+export function attach(direction: Direction, windowId?: number) {
+  Promise.all([getSourceWindow(windowId), chrome.windows.getAll({})]
   ).then(([focusedWindow, allWindows]) => {
     let nextWindowId = getNextWindowId(focusedWindow, allWindows, direction);
     if (nextWindowId == focusedWindow.id) {
@@ -45,11 +62,10 @@ export function attach(direction: Direction) {
  * Detaches all selected tabs from the currently focused window, moves them
  * into a new window and ensures that all of the tabs are still selected
  */
-export function detachTab() {
+export function detachTab(windowId?: number) {
   // Detach the first highlighted tab into a window, then move any other
   // highlighted tabs into same window
-  chrome.windows.getLastFocused({ "populate": true }
-  ).then((focusedWindow) => {
+  getSourceWindow(windowId).then((focusedWindow) => {
     // Collect focused tabs from the current window
     let focusedTabs: number[] = [];
     for (let tab of focusedWindow.tabs || []) {
@@ -91,9 +107,8 @@ export function detachTab() {
  * opens next to its original. Tabs are duplicated one at a time so the copies
  * keep the same order as the originals.
  */
-export function duplicateTabs() {
-  chrome.windows.getLastFocused({ "populate": true }
-  ).then((focusedWindow) => {
+export function duplicateTabs(windowId?: number) {
+  getSourceWindow(windowId).then((focusedWindow) => {
     let chain: Promise<unknown> = Promise.resolve();
     for (let tab of focusedWindow.tabs || []) {
       if (!tab.highlighted || tab.id === undefined) {

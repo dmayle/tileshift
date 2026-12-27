@@ -22,25 +22,27 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
 /**
  * Simple command dispatch via a switch statement.
  */
-chrome.commands.onCommand.addListener((command: string) => {
+chrome.commands.onCommand.addListener((command: string, tab?: chrome.tabs.Tab) => {
+  // The window the shortcut was pressed in, when Chrome tells us
+  const windowId = tab?.windowId;
   switch (command) {
     case Commands.DETACH:
-      detachTab();
+      detachTab(windowId);
       break;
     case Commands.DUPLICATE:
-      duplicateTabs();
+      duplicateTabs(windowId);
       break;
     case Commands.ATTACH_LEFT:
-      attach(Direction.LEFT);
+      attach(Direction.LEFT, windowId);
       break;
     case Commands.ATTACH_RIGHT:
-      attach(Direction.RIGHT);
+      attach(Direction.RIGHT, windowId);
       break;
     case Commands.ATTACH_UP:
-      attach(Direction.UP);
+      attach(Direction.UP, windowId);
       break;
     case Commands.ATTACH_DOWN:
-      attach(Direction.DOWN);
+      attach(Direction.DOWN, windowId);
       break;
     default:
       console.log("Unsupported command: ", command);
