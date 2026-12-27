@@ -6,12 +6,17 @@
     "module": "ES6",
     "esModuleInterop": true,
     "sourceMap": false,
-    "rootDir": "src",
     "outDir": "dist",
     "noEmitOnError": true,
-    "lib": ["es2015", "dom" ]
+    "lib": [
+      "es2015",
+      "dom"
+    ]
   },
   "types": [
     "chrome"
+  ],
+  "include": [
+    "src"
   ]
 }

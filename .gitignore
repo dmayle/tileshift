@@ -131,3 +131,6 @@ dist
 
 # ctags
 .tags
+
+# Web Store upload packages
+*.zip
