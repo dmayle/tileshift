@@ -1,9 +1,9 @@
 {
   "scripts": {
     "start": "parcel watch src/manifest.json --log-level verbose --host localhost --config @parcel/config-webextension",
-    "build": "parcel build src/manifest.json --log-level verbose --config @parcel/config-webextension",
+    "build": "parcel build src/manifest.json --no-source-maps --log-level verbose --config @parcel/config-webextension",
     "test": "node --import tsx --test tests/*test.ts",
-    "clean": "rm -rf dist .parcel-cache",
+    "clean": "rm -rf dist .parcel-cache tileshift-*.zip",
     "package": "npm run clean && npm test && npm run build && cd dist && zip -qr ../tileshift-$(node -p \"require('../src/manifest.json').version\").zip ."
   },
   "devDependencies": {
