@@ -18,30 +18,33 @@
     "detach-tab": {
       "description": "Detach the current tab into a new window"
     },
+    "duplicate-tab": {
+      "description": "Duplicate the highlighted tabs"
+    },
     "attach-left": {
       "suggested_key": {
-        "default": "Ctrl+Shift+H",
+        "default": "Alt+Shift+H",
         "mac": "MacCtrl+Shift+H"
       },
       "description": "Attach the highlighted tabs to the next window closest on the left"
     },
     "attach-right": {
       "suggested_key": {
-        "default": "Ctrl+Shift+L",
+        "default": "Alt+Shift+L",
         "mac": "MacCtrl+Shift+L"
       },
       "description": "Attach the highlighted tabs to the next window closest on the right"
     },
     "attach-up": {
       "suggested_key": {
-        "default": "Ctrl+Shift+K",
+        "default": "Alt+Shift+K",
         "mac": "MacCtrl+Shift+K"
       },
       "description": "Attach the highlighted tabs to the next window closest above"
     },
     "attach-down": {
       "suggested_key": {
-        "default": "Ctrl+Shift+J",
+        "default": "Alt+Shift+J",
         "mac": "MacCtrl+Shift+J"
       },
       "description": "Attach the highlighted tabs to the next window closest below"

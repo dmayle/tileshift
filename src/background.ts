@@ -1,9 +1,10 @@
-import { attach, detachTab } from "./actions";
+import { attach, detachTab, duplicateTabs } from "./actions";
 import { checkCommandShortcuts, Direction } from "./helpers";
 
 /** All of the commands supported by this extension */
 enum Commands {
   DETACH = "detach-tab",
+  DUPLICATE = "duplicate-tab",
   ATTACH_LEFT = "attach-left",
   ATTACH_RIGHT = "attach-right",
   ATTACH_UP = "attach-up",
@@ -22,9 +23,12 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
  * Simple command dispatch via a switch statement.
  */
 chrome.commands.onCommand.addListener((command: string) => {
-  switch (Commands[command as keyof typeof Commands]) {
+  switch (command) {
     case Commands.DETACH:
       detachTab();
+      break;
+    case Commands.DUPLICATE:
+      duplicateTabs();
       break;
     case Commands.ATTACH_LEFT:
       attach(Direction.LEFT);

@@ -85,3 +85,25 @@ export function detachTab() {
     console.log("Unable to query windows:", error);
   });
 }
+
+/**
+ * Duplicates all selected tabs in the currently focused window. Each copy
+ * opens next to its original. Tabs are duplicated one at a time so the copies
+ * keep the same order as the originals.
+ */
+export function duplicateTabs() {
+  chrome.windows.getLastFocused({ "populate": true }
+  ).then((focusedWindow) => {
+    let chain: Promise<unknown> = Promise.resolve();
+    for (let tab of focusedWindow.tabs || []) {
+      if (!tab.highlighted || tab.id === undefined) {
+        continue;
+      }
+      let tabId = tab.id;
+      chain = chain.then(() => chrome.tabs.duplicate(tabId));
+    }
+    return chain;
+  }).catch(error => {
+    console.log("Unable to duplicate tabs:", error);
+  });
+}
