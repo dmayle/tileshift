@@ -65,6 +65,38 @@ unassigned and you can set it on the same page.
 - **Duplicates open beside the original**, in the same order as the tabs you
   selected.
 
+## Window manager setup
+
+After a move, TileShift asks for the target window to be focused, so that
+focus follows your tabs and you can keep pushing the same tabs onward. Whether
+that request is honoured is up to your window manager, and many tiling window
+managers ignore it by default: they mark the window as urgent and leave your
+focus where it was.
+
+If the tabs move but your keyboard stays in the old window, allow focus on
+activation:
+
+| Window manager | Setting |
+|---|---|
+| Hyprland | `misc:focus_on_activate = true` |
+| sway / i3 | `focus_on_window_activation focus` |
+
+**What this setting changes.** It is separate from focus-follows-mouse, which
+reacts to your cursor. This one decides what happens when an application asks
+for focus. Turned on, it applies to every application, not only the browser: a
+link opened from another program, a clicked notification, or an app raising
+its existing window will take focus and can switch your workspace. That is the
+trade-off for having focus follow your tabs.
+
+**Without it** TileShift still works, but each press acts on the window your
+keyboard is in. Repeating a shortcut then sends that window's next tab instead
+of pushing the same tab onward.
+
+**Other workspaces.** TileShift picks from all of the browser's windows,
+because the browser does not tell extensions which workspace a window is on.
+A move can therefore land in a window on another workspace when that is the
+nearest one in the direction you asked for.
+
 ## Privacy
 
 TileShift requests no permissions, collects nothing, and makes no network
