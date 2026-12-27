@@ -21,7 +21,7 @@ This runs the tests, makes a clean production build, and writes
 upload needs a higher `version` in `src/manifest.json` than the last one.
 
 Before uploading, load `dist/` with **Load unpacked** at `chrome://extensions`
-and check the four move shortcuts and the detach command.
+and check the four move shortcuts and the detach and duplicate commands.
 
 ## 2. Package tab
 
@@ -42,9 +42,9 @@ read from the manifest in the new package.
 
 > TileShift has one purpose: moving the selected tabs between browser
 > windows with keyboard shortcuts. A shortcut sends the tabs to the nearest
-> window on the left, right, above, or below, or detaches them into a new
-> window. It is meant for tiling window managers, where windows sit side by
-> side and dragging tabs with the mouse is awkward.
+> window on the left, right, above, or below, detaches them into a new
+> window, or duplicates them. It is meant for tiling window managers, where
+> windows sit side by side and dragging tabs with the mouse is awkward.
 
 **Permission justification**
 
@@ -76,11 +76,12 @@ The link works once `PRIVACY.md` is pushed to `main`.
 > your flow.
 >
 > SHORTCUTS
-> • Ctrl+Shift+H: move the selected tabs to the window on the left
-> • Ctrl+Shift+J: move them to the window below
-> • Ctrl+Shift+K: move them to the window above
-> • Ctrl+Shift+L: move them to the window on the right
+> • Alt+Shift+H: move the selected tabs to the window on the left
+> • Alt+Shift+J: move them to the window below
+> • Alt+Shift+K: move them to the window above
+> • Alt+Shift+L: move them to the window on the right
 > • Detach the selected tabs into a new window (assign your own shortcut)
+> • Duplicate the selected tabs (assign your own shortcut)
 >
 > All shortcuts can be changed at chrome://extensions/shortcuts.
 >
@@ -119,11 +120,11 @@ Free, Public, all regions.
 ## 6. Test instructions tab
 
 > No login is needed. Open two browser windows side by side, each with a
-> couple of tabs. Focus a tab in the left window and press Ctrl+Shift+L: the
-> tab moves to the right window. Ctrl+Shift+H moves it back. With the windows
-> stacked vertically, Ctrl+Shift+J and Ctrl+Shift+K move the tab down and up.
-> The "detach" command has no default key; assign one at
-> chrome://extensions/shortcuts to test it. If a default shortcut is already
+> couple of tabs. Focus a tab in the left window and press Alt+Shift+L: the
+> tab moves to the right window. Alt+Shift+H moves it back. With the windows
+> stacked vertically, Alt+Shift+J and Alt+Shift+K move the tab down and up.
+> The "detach" and "duplicate" commands have no default key; assign them at
+> chrome://extensions/shortcuts to test them. If a default shortcut is already
 > taken by another extension, it can be reassigned on the same page.
 
 ## 7. Account
