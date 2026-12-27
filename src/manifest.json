@@ -1,18 +1,15 @@
 {
   "manifest_version": 3,
-  "name": "Chrome Shift",
+  "name": "TileShift",
   "author": "Douglas Mayle",
-  "version": "0.9.0",
-  "description": "Simple tab mover for tiling environments like sway",
+  "version": "1.0.0",
+  "description": "Move tabs between browser windows by direction, from the keyboard. Made for tiling window managers like sway.",
   "icons": {
     "16": "../images/icon-16.png",
     "32": "../images/icon-32.png",
     "48": "../images/icon-48.png",
     "128": "../images/icon-128.png"
   },
-  "permissions": [
-    "tabs"
-  ],
   "background": {
     "service_worker": "background.ts",
     "type": "module"
