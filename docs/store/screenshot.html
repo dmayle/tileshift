@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:800px;overflow:hidden;font-family:"Inter","DejaVu Sans","Helvetica Neue",Arial,sans-serif;
+ background:linear-gradient(135deg,#10203a 0%,#1b3a63 100%);color:#fff;position:relative}
+h1{position:absolute;top:36px;left:0;right:0;text-align:center;font-size:44px;font-weight:700;letter-spacing:-.5px}
+p.sub{position:absolute;top:100px;left:0;right:0;text-align:center;font-size:23px;color:#b9cce6}
+.win{position:absolute;top:190px;width:560px;height:400px;background:#fff;border-radius:10px;overflow:hidden;
+ box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.win.l{left:60px}.win.r{left:660px;outline:3px solid #5aa9ff}
+.bar{height:46px;background:#dfe3ea;display:flex;align-items:flex-end;padding:0 10px;gap:4px}
+.tab{height:34px;width:128px;border-radius:9px 9px 0 0;background:#c9cfd9;color:#3b4453;font-size:14px;
+ display:flex;align-items:center;padding:0 12px;gap:8px;white-space:nowrap}
+.tab i{width:12px;height:12px;border-radius:50%;background:#8c97a8;flex:none}
+.tab.on{background:#fff;color:#111}
+.tab.mv{background:#1a73e8;color:#fff}.tab.mv i{background:#fff}
+.tab.ghost{background:transparent;border:2px dashed #8c97a8;border-bottom:none;color:#8c97a8}
+.tab.ghost i{background:transparent;border:2px dashed #8c97a8}
+.url{height:38px;background:#fff;border-bottom:1px solid #e3e6eb;display:flex;align-items:center;padding:0 14px}
+.url span{height:24px;flex:1;border-radius:12px;background:#eef1f5}
+.page{padding:26px}.page b{display:block;height:14px;border-radius:7px;background:#e6e9ee;margin-bottom:16px}
+svg{position:absolute;left:0;top:0}
+.keys{position:absolute;top:640px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;font-size:22px;color:#b9cce6}
+kbd{font:600 24px "DejaVu Sans Mono",monospace;color:#10203a;background:#fff;border-radius:9px;padding:10px 18px;
+ box-shadow:0 4px 0 #9fb3cf}
+.foot{position:absolute;top:722px;left:0;right:0;text-align:center;font-size:19px;color:#8fa6c6}
+.foot kbd{font-size:16px;padding:4px 9px;box-shadow:0 2px 0 #9fb3cf;border-radius:6px}
+</style></head><body>
+<h1>Move tabs between windows from the keyboard</h1>
+<p class="sub">Built for tiling window managers like sway, Hyprland and i3</p>
+<div class="win l"><div class="bar"><div class="tab"><i></i>Docs</div><div class="tab on"><i></i>Mail</div><div class="tab ghost"><i></i>Issues</div></div>
+ <div class="url"><span></span></div><div class="page"><b style="width:70%"></b><b></b><b style="width:85%"></b><b style="width:50%"></b><b style="width:78%"></b><b style="width:62%"></b></div></div>
+<div class="win r"><div class="bar"><div class="tab"><i></i>News</div><div class="tab"><i></i>Calendar</div><div class="tab mv"><i></i>Issues</div></div>
+ <div class="url"><span></span></div><div class="page"><b style="width:55%"></b><b style="width:90%"></b><b></b><b style="width:66%"></b><b style="width:80%"></b><b style="width:45%"></b></div></div>
+<svg width="1280" height="800"><defs><marker id="a" markerWidth="5" markerHeight="5" refX="7" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ffd34d"/></marker></defs>
+ <path d="M 400 192 C 520 152, 820 152, 984 186" fill="none" stroke="#ffd34d" stroke-width="5" stroke-linecap="round" marker-end="url(#a)"/></svg>
+<div class="keys"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd><span style="margin-left:10px">sends the selected tabs to the window on the right</span></div>
+<div class="foot"><kbd>H</kbd> left &nbsp;·&nbsp; <kbd>J</kbd> down &nbsp;·&nbsp; <kbd>K</kbd> up &nbsp;·&nbsp; <kbd>L</kbd> right &nbsp;·&nbsp; plus a shortcut to detach tabs into a new window</div>
+</body></html>

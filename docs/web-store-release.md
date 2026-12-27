@@ -1,136 +1,133 @@
-# Chrome Web Store release checklist — Chrome Shift
+# Chrome Web Store submission guide
 
-Audited against Google's own documentation (all URLs are from
-developer.chrome.com, checked at the time of writing). Each requirement lists its
-current status for this project, the evidence, and the source.
+Everything the Developer Dashboard asks for, with text ready to paste. The
+repo side (build, package, privacy policy, screenshot) is done; what remains is
+filling in the dashboard at <https://chrome.google.com/webstore/devconsole>.
 
-Legend:
+Google's references: [prepare](https://developer.chrome.com/docs/webstore/prepare),
+[privacy tab](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy),
+[listing tab](https://developer.chrome.com/docs/webstore/cws-dashboard-listing),
+[images](https://developer.chrome.com/docs/webstore/images),
+[branding](https://developer.chrome.com/docs/webstore/branding).
 
-- ✅ met
-- ⚠️ partial / needs attention
-- ❌ not met
-- 👤 **You only** — requires actions on the Chrome Developer Dashboard, a Google
-  account, or design work that isn't in this repo.
+## 1. Build the package
 
-## 1. Manifest
+```sh
+nix develop -c npm run package    # or just `npm run package` if zip is installed
+```
 
-Source: <https://developer.chrome.com/docs/webstore/prepare#review-your-manifest>
+This runs the tests, makes a clean production build, and writes
+`tileshift-<version>.zip` with `manifest.json` at the archive root. Every
+upload needs a higher `version` in `src/manifest.json` than the last one.
 
-| Requirement | Status | Evidence |
-|---|---|---|
-| `manifest_version: 3` | ✅ | `src/manifest.json:2` |
-| `name` present | ✅ | `src/manifest.json:3` — `"Chrome Shift"` |
-| `version` present; each upload must be higher than the previous | ✅ / ⚠️ | `src/manifest.json:5` — `"0.9.0"`. Fine for the first upload; bump for every subsequent upload. |
-| `description` present and ≤ 132 characters | ✅ | `src/manifest.json:6` — 61 characters |
-| `icons` array | ❌ | No `icons` key in `src/manifest.json` and no image files anywhere in the repo. Technically optional in the manifest, but the store listing **requires** a 128×128 icon image and an item missing an icon is rejected (see §3 and §5). |
-| Manifest is valid JSON without comments (CWS rejects manifests it cannot parse) | ✅ | `npm run build` parses and packages it successfully (`dist/manifest.json`). |
+Before uploading, load `dist/` with **Load unpacked** at `chrome://extensions`
+and check the four move shortcuts and the detach command.
 
-Note: `"author"` at `src/manifest.json:4` is not a manifest key Chrome recognizes;
-it is ignored. Harmless, but the displayed developer name comes from the
-developer account (§6), not the manifest. Consider removing it before upload
-so reviewers don't wonder about it.
+## 2. Package tab
 
-## 2. Permissions and justifications
+Upload `tileshift-<version>.zip` as a new package for the existing item
+(ID `mmchabhfnngbcnilcljehbjagdfeaahg`), not as a new item.
 
-Sources:
-<https://developer.chrome.com/docs/webstore/program-policies/permissions>
-("request the narrowest permissions necessary"),
-<https://developer.chrome.com/docs/webstore/cws-dashboard-privacy#list-and-justify-any-permissions>
+The 0.9.0 submission was rejected for requesting `system.display` (unused) and
+`tabs` (not needed for the methods used). Both are gone: the manifest now
+requests no permissions.
 
-| Requirement | Status | Evidence |
-|---|---|---|
-| Only request permissions the code actually uses | ⚠️ | The manifest declares `system.display` and `tabs` (`src/manifest.json:7-10`). `tabs` is used (`chrome.tabs.*` in `src/actions.ts`). **`system.display` is never used** — there is no `chrome.system` or `chrome.display` call anywhere in `src/` or `tests/`. The policy requires removing permissions you don't need; decide whether to drop `system.display` or find what it was for. |
-| No host permissions / broad remote code | ✅ | No `host_permissions` in the manifest; the extension contains no fetched code. |
-| Justification text for each declared permission in the dashboard (Privacy tab) | 👤 **You only** | The Developer Dashboard lists each manifest permission and asks for a written justification. Draft text you could use: **tabs** — "Chrome Shift moves your selected tabs between browser windows so it must query and manipulate your existing tabs and windows." **system.display** — only needed if you keep the permission; otherwise remove it from the manifest and upload a new version first. |
+## 3. Privacy practices tab
 
-Source for the dashboard field itself:
-<https://developer.chrome.com/docs/webstore/cws-dashboard-privacy>
+Every field here has to be filled in before the item can be submitted. The
+item name on the listing also changes from Chrome Shift to TileShift; it is
+read from the manifest in the new package.
 
-## 3. Icons
+**Single purpose**
 
-Sources:
-<https://developer.chrome.com/docs/webstore/images#extension-icon>,
-<https://developer.chrome.com/docs/webstore/cws-dashboard-listing#graphic-assets>
+> TileShift has one purpose: moving the selected tabs between browser
+> windows with keyboard shortcuts. A shortcut sends the tabs to the nearest
+> window on the left, right, above, or below, or detaches them into a new
+> window. It is meant for tiling window managers, where windows sit side by
+> side and dragging tabs with the mouse is awkward.
 
-| Requirement | Status | Evidence |
-|---|---|---|
-| A 128×128 px **PNG** store icon included in the ZIP (manifest `icons` key recommended so the icon also shows in Chrome's UI) | ❌ | No PNG (or any image) exists in the repo; no `icons` key in the manifest. |
-| Icon artwork ~96×96 with 16 px transparent padding per side; works on light and dark backgrounds; no built-in edge/bevel/perspective | 👤 **You only** | Design work once the icon is made; see the template guidance in the "Supplying Images" doc above. |
+**Permission justification**
 
-## 4. Privacy disclosures
+Nothing to fill in: the manifest requests no permissions, so the dashboard
+shows no justification fields. Moving tabs between windows does not need the
+`tabs` permission, which only unlocks tab addresses and titles.
 
-Source: <https://developer.chrome.com/docs/webstore/cws-dashboard-privacy>
-Policy basis: <https://developer.chrome.com/docs/webstore/program-policies/limited-use>
-and <https://developer.chrome.com/docs/webstore/program-policies/quality-guidelines>
+**Are you using remote code?** No. All code is in the package.
 
-| Requirement | Status | Evidence |
-|---|---|---|
-| Single-purpose description stated in the dashboard | 👤 **You only** | The extension is already single-purpose in code (move/attach tabs between windows via keyboard commands, `src/background.ts`). Draft: "Moves browser tabs between windows based on their on-screen position, for use with tiling window managers." |
-| Permission justifications filled in | 👤 **You only** | See §2. |
-| Data-usage disclosure checkboxes + limited-use certification | 👤 **You only** | Chrome Shift does not collect, transmit, or store any user data — no network calls anywhere in `src/`. On the dashboard, disclose no data types and certify accordingly. The disclosure must match the extension's actual behavior or the item can be removed. |
-| Privacy policy URL in the dashboard | 👤 **You only** | No privacy policy page exists for this project. Even with no data collection you should link to a short page stating that the extension collects no data. You'll need to host such a page somewhere (e.g. the project's homepage) — only you can do that. |
+**Data usage**
 
-## 5. Store listing text and images
+- "What user data do you plan to collect": tick nothing.
+- Tick all three certifications (no selling data to third parties, no use
+  unrelated to the single purpose, no use for creditworthiness or lending).
 
-Sources:
-<https://developer.chrome.com/docs/webstore/cws-dashboard-listing>,
-<https://developer.chrome.com/docs/webstore/images>,
-<https://developer.chrome.com/docs/webstore/program-policies/listing-requirements>
+**Privacy policy URL**
 
-| Requirement | Status | Evidence |
-|---|---|---|
-| Summary description (from manifest, ≤ 132 chars) | ✅ | `src/manifest.json:6` |
-| Detailed description in the dashboard (no keyword spam, no unattributed testimonials) | 👤 **You only** | Nothing drafted yet. Start with what it does, then details; the extension is designed for sway/tiling-WM users, which is worth stating. |
-| Category and language selected | 👤 **You only** | Dashboard action. |
-| Store icon 128×128 uploaded to the listing | ❌ | Blocked on §3 — no icon exists. |
-| At least 1 screenshot, 1280×800 or 640×400 px, square corners, full bleed (up to 5) | ❌ | No screenshots in the repo. 👤 **You only**: take them of the extension actually moving tabs between windows. |
-| Small promo tile 440×280 (optional, but extensions without it rank after those with it) | 👤 **You only** (optional) | Not present. |
-| Marquee promo tile 1400×560, YouTube video (optional) | 👤 **You only** (optional) | Not present. |
-| Homepage URL / support URL (optional fields) | 👤 **You only** | None set up; the repo has no homepage. Consider linking the source repo. |
-| Listing is not missing description/icon/screenshots (blank or missing items are auto-rejected) | ❌ | Until the icon and a screenshot exist, the listing cannot pass review. |
+    https://github.com/dmayle/tileshift/blob/main/PRIVACY.md
 
-## 6. Developer account
+The link works once `PRIVACY.md` is pushed to `main`.
 
-Sources:
-<https://developer.chrome.com/docs/webstore/register>,
-<https://developer.chrome.com/docs/webstore/set-up-account>,
-<https://developer.chrome.com/docs/webstore/program-policies/two-step-verification>
+## 4. Store listing tab
 
-| Requirement | Status | Evidence |
-|---|---|---|
-| Registered Chrome Web Store developer account + one-time registration fee | 👤 **You only** | No evidence of registration in the repo (nothing to check here). Google's docs describe a one-time fee (currently US$5, shown at registration in the dashboard). |
-| Developer email: pick carefully — it can never be changed | 👤 **You only** | Docs strongly recommend a dedicated email you check often. |
-| 2-Step Verification enabled on the Google account, **required before publishing or updating** | 👤 **You only** | Outside this repo. |
-| Account page complete: publisher name (required), verified contact email (required) | 👤 **You only** | Dashboard action. Physical address only required for paid-item functionality — not applicable here. |
-| New publishers may have at most 2 published items | ℹ️ | Platform limit; nothing to do unless you hit it. |
+**Description**
 
-## 7. Upload package
+> TileShift moves tabs between browser windows from the keyboard. It is
+> built for tiling window managers such as sway, Hyprland and i3, where your
+> browser windows sit side by side and dragging a tab with the mouse breaks
+> your flow.
+>
+> SHORTCUTS
+> • Ctrl+Shift+H: move the selected tabs to the window on the left
+> • Ctrl+Shift+J: move them to the window below
+> • Ctrl+Shift+K: move them to the window above
+> • Ctrl+Shift+L: move them to the window on the right
+> • Detach the selected tabs into a new window (assign your own shortcut)
+>
+> All shortcuts can be changed at chrome://extensions/shortcuts.
+>
+> HOW IT BEHAVES
+> • Every highlighted tab moves together, so you can select several and send
+>   them at once.
+> • Moved tabs stay selected and the target window takes focus, so you can
+>   keep pushing the same tabs onward.
+> • Windows are chosen by their position on screen. If there is no window in
+>   that direction, nothing happens.
+>
+> PRIVACY
+> TileShift collects no data, makes no network requests, and does not read
+> the pages you visit.
+>
+> OPEN SOURCE
+> Free software under the GPL v3. Source and issue tracker:
+> https://github.com/dmayle/tileshift
 
-Sources:
-<https://developer.chrome.com/docs/webstore/prepare#zip-your-extension-files>,
-<https://developer.chrome.com/docs/webstore/publish>,
-<https://developer.chrome.com/docs/webstore/program-policies/code-readability>
+**Category**: Tools (listed under Productivity). **Language**: English.
 
-| Requirement | Status | Evidence |
-|---|---|---|
-| Production build succeeds | ✅ | `npm run build` produces `dist/manifest.json` + `dist/background.*.js` (Parcel `@parcel/config-webextension`, `.parcelrc`). Verified during this audit. |
-| ZIP with `manifest.json` at the archive root (not inside a folder) | ❌ | No zip exists and no packaging script in `package.json`. 👤 **You only**: zip the *contents* of `dist/` (`cd dist && zip -r ../chrome-shift-0.9.0.zip .`) after the icon is added, and re-zip for every version bump. |
-| Package ≤ 2 GB | ✅ | `dist/` is tens of KB. |
-| Code is not obfuscated; minification is allowed | ✅ | The Parcel production build is minified (`dist/background.*.js`), which the Code Readability policy explicitly permits ("removal of whitespace… shortening of variable and function names… collapsing files together"). No remote/eval-loaded code. |
-| Test the built extension in Chrome locally before uploading | 👤 **You only** | "Load unpacked" on `dist/`; verify the `Ctrl+Shift+H/J/K/L` commands and that `detach-tab` (no suggested key, `src/manifest.json:16-18`) is acceptable without one. |
-| Test instructions for reviewers (only "if needed") | 👤 **You only** | Recommended here: the feature depends on having multiple browser windows and tiling-WM-like positions, and `detach-tab` has no default shortcut — reviewers will need a sentence explaining how to trigger it. Dashboard: Test instructions tab. |
-| Distribution tab: visibility (public), price (free), regions | 👤 **You only** | Dashboard action. |
-| Submit for review | 👤 **You only** | Dashboard action after everything above. |
+**Store icon**: `images/icon-128.png` (drawn in `docs/store/icon.html`).
 
-## Blocking gaps, in order
+**Screenshot**: `docs/store/screenshot-1280x800.png` (1280×800, generated
+from `docs/store/screenshot.html`). At least one is required.
 
-1. ❌ **Icon** — no 128×128 PNG anywhere (blocks §3, §5, and the manifest `icons` key). 👤 design work, then wire into `src/manifest.json` + copy into the package.
-2. ⚠️ **`system.display` permission** appears unused by the code — remove it or be ready to justify it (policy: narrowest permissions necessary).
-3. ❌ **Screenshot(s)** — at least one 1280×800 PNG/JPEG. 👤
-4. ❌ **Zip package** — not built; no script exists. 👤
-5. 👤 All dashboard work: account registration/fee, 2SV, publisher name, email verification, single-purpose text, permission justifications, data-usage disclosure, privacy policy URL, detailed description, category, distribution, submit.
+**Homepage URL**: `https://github.com/dmayle/tileshift`
+**Support URL**: `https://github.com/dmayle/tileshift/issues`
 
-Repo-side facts confirmed during this audit: `npm run build` succeeds; `npm run
-test` passes (240 tests); `node_modules/.bin/tsc --noEmit` currently fails due
-to a pre-existing `rootDir`/`tests` configuration issue unrelated to Web Store
-requirements.
+Promo tiles and video are optional and not prepared.
+
+## 5. Distribution tab
+
+Free, Public, all regions.
+
+## 6. Test instructions tab
+
+> No login is needed. Open two browser windows side by side, each with a
+> couple of tabs. Focus a tab in the left window and press Ctrl+Shift+L: the
+> tab moves to the right window. Ctrl+Shift+H moves it back. With the windows
+> stacked vertically, Ctrl+Shift+J and Ctrl+Shift+K move the tab down and up.
+> The "detach" command has no default key; assign one at
+> chrome://extensions/shortcuts to test it. If a default shortcut is already
+> taken by another extension, it can be reassigned on the same page.
+
+## 7. Account
+
+The account page needs a publisher name and a verified contact email, and the
+Google account needs 2-Step Verification turned on before anything can be
+published.
